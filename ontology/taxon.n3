@@ -1,0 +1,16 @@
+@prefix ecopunk: <https://ecopunk.org/ontology/biosphere#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://ecopunk.org/entity/hydrology/wilsons-brunswick-river> a ecopunk:WaterBody ;
+    dct:title "Wilsons and Brunswick River" ;
+    ecopunk:biomeId "northern-rivers-caldera" ;
+    ecopunk:hasWadeEntry <https://ecopunk.org/entity/hydrology/wilsons-brunswick-river#wade-entry> ;
+    ecopunk:hasWatercraftLane <https://ecopunk.org/entity/hydrology/wilsons-brunswick-river#watercraft-lane> ;
+    ecopunk:groundContact "base_y_0_skirt_1_5m" ;
+    ecopunk:gridSide "17"^^xsd:integer ;
+    ecopunk:authoredNotSurvey "true"^^xsd:boolean ;
+    ecopunk:coarseLat "-28.54"^^xsd:decimal ;
+    ecopunk:coarseLon "153.38"^^xsd:decimal ;
+    ecopunk:epochFrom 2013 ;
+    ecopunk:epochTo 2026 .

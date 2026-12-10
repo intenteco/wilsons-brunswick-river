@@ -1,0 +1,123 @@
+{
+  "projection": {
+    "active_harmonic_order": 12,
+    "bounds_max": [
+      15.850000381469727,
+      4.5355000495910645,
+      15.850000381469727
+    ],
+    "bounds_min": [
+      -15.850000381469727,
+      0.0,
+      -15.850000381469727
+    ],
+    "camera_aspect": 1.0,
+    "camera_distance": 63.58279800415039,
+    "camera_fit_margin": 1.0800000429153442,
+    "camera_target": [
+      0.0,
+      2.2677500247955322,
+      0.0
+    ],
+    "colors": "canonical-SurfaceReading",
+    "field_representation": "QuantizedMesh",
+    "holo_segment_count": 24,
+    "lighting": {
+      "ambient_intensity": 0.44999998807907104,
+      "clear_color": [
+        0.3400000035762787,
+        0.3400000035762787,
+        0.3400000035762787,
+        1.0
+      ],
+      "direct_intensity": 1.7999999523162842,
+      "environment_additive_fallback_rgb": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sun_direction": [
+        0.40824830532073975,
+        0.8164966106414795,
+        0.40824830532073975
+      ]
+    },
+    "materials": "canonical-MAT1",
+    "normals": "authored",
+    "requested_camera_distance": 63.58279800415039,
+    "screen_space_ao_available": true,
+    "screen_space_ao_radius_m": 0.05000000074505806,
+    "screen_space_ao_samples": 12,
+    "screen_space_ao_strength": 0.75,
+    "shadows_available": true,
+    "tangents": "absent-renderer-derived",
+    "texture_coordinates": "absent",
+    "triangle_count": 3348,
+    "vertex_count": 1690,
+    "vertical_tan_half_fov": 0.4142135679721832
+  },
+  "renderer": "QualiaDB webizen-render::VolumetricRenderer / PortalGpu native offscreen path",
+  "schema": "synth.native-10d-preview/v1",
+  "scope": "native readback PNG projection; not model acceptance or an adapter capability receipt",
+  "source": {
+    "bytes": 57600,
+    "path": "\\\\?\\C:\\github\\eco-intent\\wilsons-brunswick-river\\dist\\wilsons-brunswick-river.10d",
+    "sha256": "7d94c62097f23faa60a7d0d1617c36de079ec5cd3cd74875c79f5fc53736277e"
+  },
+  "textures": {
+    "status": "no HMC supplied; renderer fallback textures may be used"
+  },
+  "views": [
+    {
+      "bytes": 404440,
+      "camera_distance_applied": 63.58279800415039,
+      "camera_distance_requested": 63.58279800415039,
+      "camera_pitch": 0.2800000011920929,
+      "camera_target": [
+        0.0,
+        2.2677500247955322,
+        0.0
+      ],
+      "camera_yaw": 0.7200000286102295,
+      "file": "three-quarter-view-assumed.png",
+      "height": 2048,
+      "sha256": "611f86fdcd22d1b95f052d673402e9ab5dd9c7bd30ff50451d22a12378788261",
+      "width": 2048
+    },
+    {
+      "bytes": 209675,
+      "camera_distance_applied": 63.58279800415039,
+      "camera_distance_requested": 63.58279800415039,
+      "camera_pitch": 0.11999999731779099,
+      "camera_target": [
+        0.0,
+        2.2677500247955322,
+        0.0
+      ],
+      "camera_yaw": 1.5707963705062866,
+      "file": "side-view-assumed.png",
+      "height": 2048,
+      "sha256": "ad5de767ea1ab9ddd37ec3f3b2d8bff14d1fe89cd6645cc147a0e8f968c69a4a",
+      "width": 2048
+    },
+    {
+      "bytes": 206287,
+      "camera_distance_applied": 63.58279800415039,
+      "camera_distance_requested": 63.58279800415039,
+      "camera_pitch": 0.11999999731779099,
+      "camera_target": [
+        0.0,
+        2.2677500247955322,
+        0.0
+      ],
+      "camera_yaw": 0.0,
+      "file": "front-view-assumed.png",
+      "height": 2048,
+      "sha256": "2e1852ab49bb1cb9b2f7dcb6109daadb3f4c6c05c9b00ba7b646aba18989c6eb",
+      "width": 2048
+    }
+  ],
+  "work_packet": "TW-10",
+  "slug": "wilsons-brunswick-river",
+  "inspected_by_generator": false
+}
