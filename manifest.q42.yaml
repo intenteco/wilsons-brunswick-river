@@ -26,3 +26,13 @@ artifacts:
   primary_10d: "dist/wilsons-brunswick-river-pbr.10d"
   gtop_q42: "dist/wilsons-brunswick-river-gtop.q42"
   lore_q42: "dist/taxon.q42"
+odrl_policy:
+  policy_id: "PC-PAYDOWN-1.0"
+  attribution_required: true
+  free_for_natural_persons: true
+  perpetual_fees_prohibited: true
+  author_attribution: "Copyright (c) 2026 Timothy Charles Holborn (CC BY-NC-ND 4.0)"
+maturity_tier: "M0"
+provenance:
+  was_derived_from: "urn:sha256:0fd496ea751f2951f4fdfa0d52740a8fc8b4dd86d3ba912435191284152f7a25"
+  pre_upgrade_sha256: "0fd496ea751f2951f4fdfa0d52740a8fc8b4dd86d3ba912435191284152f7a25"
