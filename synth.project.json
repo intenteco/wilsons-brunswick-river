@@ -5,7 +5,7 @@
   "asset_kind": "water",
   "work_packet": "TW-10",
   "biome_id": "northern-rivers-caldera",
-  "entity_iri": "https://ecopunk.org/entity/hydrology/wilsons-brunswick-river",
+  "entity_iri": "https://ns.civics.au/ecopunk/entity/hydrology/wilsons-brunswick-river",
   "entry_source": "source/wilsons-brunswick-river.vibe",
   "actuation_source": "source/actuation.vibe",
   "manifest": "manifest.q42.yaml",

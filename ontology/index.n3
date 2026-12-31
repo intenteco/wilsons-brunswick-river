@@ -1,7 +1,7 @@
-@prefix ecopunk: <https://ecopunk.org/ontology/biosphere#> .
+@prefix ecopunk: <https://ns.civics.au/biosphere#> .
 @prefix dct: <http://purl.org/dc/terms/> .
 
-<https://ecopunk.org/entity/hydrology/wilsons-brunswick-river> a ecopunk:WaterBody ;
+<https://ns.civics.au/eco-intent/entity/hydrology/wilsons-brunswick-river> a ecopunk:WaterBody ;
     dct:title "Wilsons and Brunswick River" ;
     ecopunk:biomeId "northern-rivers-caldera" ;
-    ecopunk:primaryLandform <https://ecopunk.org/entity/hydrology/wilsons-brunswick-river#landform> .
+    ecopunk:primaryLandform <https://ns.civics.au/eco-intent/entity/hydrology/wilsons-brunswick-river#landform> .

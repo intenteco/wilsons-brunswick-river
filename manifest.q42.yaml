@@ -1,38 +1,73 @@
-schema: "yaml-ld-q42/v2"
-"@id": "https://ecopunk.org/entity/hydrology/wilsons-brunswick-river"
-"@type": "HypermediaAssetManifest"
-name: "wilsons-brunswick-river"
-slug: "wilsons-brunswick-river"
-title: "Wilsons and Brunswick River"
-domain: "biosphere"
+# Copyright (c) 2026 Timothy Charles Holborn. Licensed under CC BY-NC-ND 4.0
+'@context':
+  '@vocab': https://ns.civics.au/qualiadb/schema/q42#
+  biosphere: https://ns.civics.au/biosphere#
+  cosmos: https://ns.civics.au/cosmos#
+  dct: http://purl.org/dc/terms/
+'@id': https://ns.civics.au/eco-intent/entity/hydrology/wilsons-brunswick-river
+'@type':
+- HypermediaAssetManifest
+- biosphere:LandscapeBoundaryTwin
+schema: yaml-ld-q42/v2
+name: wilsons-brunswick-river
+slug: wilsons-brunswick-river
+title: Wilsons & Brunswick River Valley
+domain: hydrology
+epistemic_class: empirical
+embodiment_mode: holographic_10d_v2
 fiction: false
+quality_profile: production16
 export_ai_tools: true
-dcterms:title: "Wilsons and Brunswick River"
-dcterms:creator: "Timothy Charles Holborn"
-dcterms:license: "CC-BY-NC-ND-4.0"
-human_rights_governance:
-  agreement_basis: "Permissive Commons and UDHR Article 27(2) / ICESCR Article 15(1)(c)"
-  moral_rights_protected: true
+dct:creator: Timothy Charles Holborn
+dct:license: CC-BY-NC-ND-4.0
+multi_scale_layers:
+- L0Continuum
+- L1RigidArticulatedPgaXpbd
+- L2SoftBodyFluid
+- L3MolecularChemical
+- L4CellularBiological
+- L5EcologicalGeomorphic
+- L6QuantumPhysics
 computational_strata:
-  L0: "authored_hypsometry_skirt_and_six_layer_m64"
-  L1: "skl2_articulated_joint_tree"
-  L2: "soft_tissue_or_mechanism_mrp1"
-  L3: "material_chemistry_bsdf"
-  L4: "cellular_or_service_hygiene_layer"
-  L5: "ecological_or_civic_socket_graph"
-  L6_QuantumPhysics: "principled_bsdf_photonic_pbr_and_emf_coupling"
-artifacts:
-  hmc: "dist/wilsons-brunswick-river.hmc"
-  primary_10d: "dist/wilsons-brunswick-river-pbr.10d"
-  gtop_q42: "dist/wilsons-brunswick-river-gtop.q42"
-  lore_q42: "dist/taxon.q42"
+  L0_Continuum: bathymetric_dem_thalweg_and_hydrostatic_datum_m64
+  L1_RigidArticulated: static_rigid_channel_bed_and_bank_boundaries
+  L2_SoftBodyFluid: eulerian_shallow_water_discharge_and_wave_spectrum
+  L3_MolecularChemical: dissolved_oxygen_salinity_and_turbidity_optics
+  L4_CellularBiological: periphyton_hyporheic_biofilm_and_reef_ecology
+  L5_EcologicalGeomorphic: riparian_and_coastal_ecotone_morphology
+  L6_QuantumPhysics: fresnel_water_absorption_refraction_and_caustics
+human_rights_governance:
+  agreement_basis: Permissive Commons and UDHR Article 27(2) / ICESCR Article 15(1)(c)
+  moral_rights_protected: true
 odrl_policy:
-  policy_id: "PC-PAYDOWN-1.0"
+  policy_id: PC-PAYDOWN-1.0
   attribution_required: true
   free_for_natural_persons: true
   perpetual_fees_prohibited: true
-  author_attribution: "Copyright (c) 2026 Timothy Charles Holborn (CC BY-NC-ND 4.0)"
-maturity_tier: "M0"
+  author_attribution: Copyright (c) 2026 Timothy Charles Holborn (CC BY-NC-ND 4.0)
+artifacts:
+  hmc: dist/wilsons-brunswick-river.hmc
+  primary_10d: dist/wilsons-brunswick-river-pbr.10d
+  film_10d: dist/derivatives/wilsons-brunswick-river-film-h5.10d
+  game_10d: dist/derivatives/wilsons-brunswick-river-game-h4-slim.10d
+  cartoon_10d: dist/derivatives/wilsons-brunswick-river-cartoon.10d
+  custodianship_n3: source/custodianship.n3
+  actuation_vibe: source/actuation.vibe
+spatial_boundaries:
+  aabb_min_m:
+  - -160.0
+  - 1.297
+  - -160.0
+  aabb_max_m:
+  - 160.0
+  - 11.7633
+  - 160.0
+  coordinate_frame: right_handed_y_up_meters
 provenance:
-  was_derived_from: "urn:sha256:0fd496ea751f2951f4fdfa0d52740a8fc8b4dd86d3ba912435191284152f7a25"
-  pre_upgrade_sha256: "0fd496ea751f2951f4fdfa0d52740a8fc8b4dd86d3ba912435191284152f7a25"
+  was_derived_from: 0fd496ea751f2951f4fdfa0d52740a8fc8b4dd86d3ba912435191284152f7a25
+  w5_eco1_hmc_sha256: 08c3a097fc86228255f90b492a24a4543d1f4f6a662f8b045266435248d9a785
+  earth_landmask_source: procedural_dem_or_existing_gis
+  watermarked_textures_removed: false
+maturity_tier: M1
+human_review_status: PENDING_HUMAN_REVIEW
+art_approval: PENDING_HUMAN_REVIEW

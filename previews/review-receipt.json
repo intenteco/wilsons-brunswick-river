@@ -61,7 +61,7 @@
   "scope": "native readback PNG projection; not model acceptance or an adapter capability receipt",
   "source": {
     "bytes": 57600,
-    "path": "\\\\?\\C:\\github\\eco-intent\\wilsons-brunswick-river\\dist\\wilsons-brunswick-river.10d",
+    "path": "\\/?/<workspace>/eco-intent/wilsons-brunswick-river/dist/wilsons-brunswick-river.10d",
     "sha256": "7d94c62097f23faa60a7d0d1617c36de079ec5cd3cd74875c79f5fc53736277e"
   },
   "textures": {

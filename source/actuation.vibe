@@ -1,7 +1,8 @@
 import "vibe:0.1/math" as math;
 requires [capability("capability.invoke")];
 
-// wilsons-brunswick-river runtime actuation. Hooks: on_spawn, on_tick, on_trigger, on_macro, summarize_observation.
+// wilsons-brunswick-river hydrology & shallow-water optics actuation
+// Canonical entity: https://ns.civics.au/eco-intent/entity/hydrology/wilsons-brunswick-river
 
 pure fn clamp(x: f64, lo: f64, hi: f64) -> f64 {
     if x < lo { return lo; }
@@ -9,58 +10,34 @@ pure fn clamp(x: f64, lo: f64, hi: f64) -> f64 {
     return x;
 }
 
-pure fn on_spawn(terrain_y: f64, epoch_year: f64) {
-    return {
-        entity_iri: "https://ecopunk.org/entity/hydrology/wilsons-brunswick-river",
-        domain: "biosphere",
-        asset_kind: "water",
-        grounded_datum_y_m: terrain_y,
-        mechanism_state: "rest",
-        epoch_year: clamp(epoch_year, 2013.0, 2026.0),
-        non_violent: true
-    };
+effect fn step_hydrology(time_s: f64, discharge_m3s: f64, wind_ms: f64) {
+    let flow_q = clamp(discharge_m3s, 0.05, 850.0);
+    let wave_amp = 0.015 + 0.008 * clamp(wind_ms, 0.0, 24.0);
+    let phase = 6.283185307179586 * 0.22 * time_s;
+    let surface_offset_m = wave_amp * math.sin(phase);
+    return capability.invoke("hydrology.shallow_water_step", {
+        entity_iri: "https://ns.civics.au/eco-intent/entity/hydrology/wilsons-brunswick-river",
+        domain: "hydrology",
+        discharge_m3s: flow_q,
+        wave_amplitude_m: wave_amp,
+        surface_offset_m: surface_offset_m,
+        turbidity_ntu: clamp(2.0 + 0.04 * flow_q, 1.0, 120.0),
+        water_ior: 1.333,
+        human_review_status: "PENDING_HUMAN_REVIEW"
+    });
 }
 
-pure fn on_tick(speed_ms: f64, time_s: f64, load_01: f64) {
-    let two_pi = 6.283185307179586;
-    let swell = 0.5 + 0.5 * math.sin(two_pi * 0.18 * time_s);
-    return {
-        surface_phase: swell,
-        morph_primary: clamp(load_01, 0.0, 1.0) * swell,
-        flow_or_wind: clamp(speed_ms, 0.0, 18.0)
-    };
+effect fn sample_bed_elevation(u: f64, v: f64) {
+    let cu = clamp(u, 0.0, 1.0);
+    let cv = clamp(v, 0.0, 1.0);
+    return capability.invoke("geomorphic.sample_dem", {
+        entity_iri: "https://ns.civics.au/eco-intent/entity/hydrology/wilsons-brunswick-river",
+        u: cu,
+        v: cv,
+        elevation_min_m: 1.30,
+        elevation_max_m: 11.76
+    });
 }
 
-pure fn on_trigger(trigger_id: f64, distance_m: f64) {
-    let near_gate = if distance_m < 24.0 { 1.0 } else { 0.0 };
-    return {
-        trigger_id: trigger_id,
-        proximity: near_gate,
-        named_triggers: "trigger_tidal_or_flow_swell trigger_watercraft_or_wade_entry",
-        non_violent: true
-    };
-}
-
-pure fn on_macro(macro_id: f64, season_01: f64) {
-    return {
-        macro_id: macro_id,
-        season_or_tide: clamp(season_01, 0.0, 1.0),
-        snowline_or_stage: clamp(season_01, 0.0, 1.0)
-    };
-}
-
-pure fn summarize_observation(load_01: f64, visitors: f64) {
-    return {
-        entity_iri: "https://ecopunk.org/entity/hydrology/wilsons-brunswick-river",
-        asset_class: "water",
-        load_01: clamp(load_01, 0.0, 1.0),
-        visitor_count: visitors,
-        summary: "wilsons-brunswick-river y=0 datum; triggers trigger_tidal_or_flow_swell trigger_watercraft_or_wade_entry"
-    };
-}
-
-let sample_spawn = on_spawn(0.0, 2024.0);
-let sample_tick = on_tick(0.4, 1.5, 0.3);
-let sample_trigger = on_trigger(1.0, 10.0);
-let sample_macro = on_macro(1.0, 0.45);
-let sample_summary = summarize_observation(0.4, 2.0);
+let nominal_flow = step_hydrology(1.0, 12.5, 3.2);
+let nominal_bed = sample_bed_elevation(0.5, 0.5);
