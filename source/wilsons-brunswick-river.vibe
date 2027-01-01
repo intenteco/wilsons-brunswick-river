@@ -54,11 +54,8 @@ let bsdf = capability.invoke("hypermedia.surface.compile_bsdf_graph", {
     closure: "principled_v2", base_color: [0.1500,0.3800,0.2800],
     roughness: 0.1800, metallic: 0.0200, ior: 1.5, coat_weight: 0.0, thin_film_nm: 0.0
 });
-let pbr_base = capability.invoke("hypermedia.manifold.compile_10d_pbr", {
-    mesh: frame_mesh, source_10d: unwrapped.container_10d, tangents: mikkt.tangents, bsdf_graph: bsdf.bsdf_json,
-    colour_map: surface_pbr_set.colour, normal_map: surface_pbr_set.normal, orm_map: surface_pbr_set.orm,
-    albedo: surface_maps.colour, entity_iri: "https://ns.civics.au/eco-intent/entity/hydrology/wilsons-brunswick-river", topology: true, spatial_index: true
-});
+let pbr_base = capability.invoke("hypermedia.manifold.compile_10d_pbr", {mesh: frame_mesh, source_10d: unwrapped.container_10d, tangents: mikkt.tangents, bsdf_graph: bsdf.bsdf_json,
+    entity_iri: "https://ns.civics.au/eco-intent/entity/hydrology/wilsons-brunswick-river", topology: true, spatial_index: true});
 let skl2 = capability.invoke("hypermedia.kinetics.compile_skl2_rig", {source: pbr_base, joints: [{iri:"https://ns.civics.au/eco-intent/entity/hydrology/wilsons-brunswick-river#still_water_datum",swing_twist_rad:[0.0500,0.0500,-0.0400,0.0400],solver_regime:0,bone_length_m:6.0000,segment_mass_kg:180000.0000,epistemic_tier:1,confidence_q8:230},{iri:"https://ns.civics.au/eco-intent/entity/hydrology/wilsons-brunswick-river#swell_phase_a",parent:0,swing_twist_rad:[0.0500,0.0500,-0.3500,0.3500],solver_regime:1,bone_length_m:4.0000,segment_mass_kg:8000.0000,epistemic_tier:1,confidence_q8:230},{iri:"https://ns.civics.au/eco-intent/entity/hydrology/wilsons-brunswick-river#swell_phase_b",parent:0,swing_twist_rad:[0.0500,0.0500,-0.3500,0.3500],solver_regime:1,bone_length_m:3.2000,segment_mass_kg:7000.0000,epistemic_tier:1,confidence_q8:230},{iri:"https://ns.civics.au/eco-intent/entity/hydrology/wilsons-brunswick-river#crest_foam",parent:1,swing_twist_rad:[0.0500,0.0500,-0.5000,0.5000],solver_regime:1,bone_length_m:1.2000,segment_mass_kg:1500.0000,epistemic_tier:1,confidence_q8:230},{iri:"https://ns.civics.au/eco-intent/entity/hydrology/wilsons-brunswick-river#bathymetry_bed",parent:0,swing_twist_rad:[0.0500,0.0500,-0.0600,0.0600],solver_regime:1,bone_length_m:2.5000,segment_mass_kg:90000.0000,epistemic_tier:1,confidence_q8:230},{iri:"https://ns.civics.au/eco-intent/entity/hydrology/wilsons-brunswick-river#wade_entry",parent:0,swing_twist_rad:[0.0500,0.0500,-0.2000,0.2000],solver_regime:1,bone_length_m:1.6000,segment_mass_kg:2000.0000,epistemic_tier:1,confidence_q8:230}]});
 let rig_binds = [{iri:"https://ns.civics.au/eco-intent/entity/hydrology/wilsons-brunswick-river#still_water_datum",world_position_m:[0.0000,0.0000,0.0000],world_rotor_wxyz:[1.0000,0.0000,0.0000,0.0000]},{iri:"https://ns.civics.au/eco-intent/entity/hydrology/wilsons-brunswick-river#swell_phase_a",world_position_m:[0.0000,0.2500,0.0000],world_rotor_wxyz:[1.0000,0.0000,0.0000,0.0000]},{iri:"https://ns.civics.au/eco-intent/entity/hydrology/wilsons-brunswick-river#swell_phase_b",world_position_m:[0.0000,0.5000,0.0000],world_rotor_wxyz:[1.0000,0.0000,0.0000,0.0000]},{iri:"https://ns.civics.au/eco-intent/entity/hydrology/wilsons-brunswick-river#crest_foam",world_position_m:[0.0000,0.7500,0.0000],world_rotor_wxyz:[1.0000,0.0000,0.0000,0.0000]},{iri:"https://ns.civics.au/eco-intent/entity/hydrology/wilsons-brunswick-river#bathymetry_bed",world_position_m:[0.0000,1.0000,0.0000],world_rotor_wxyz:[1.0000,0.0000,0.0000,0.0000]},{iri:"https://ns.civics.au/eco-intent/entity/hydrology/wilsons-brunswick-river#wade_entry",world_position_m:[0.0000,1.2500,0.0000],world_rotor_wxyz:[1.0000,0.0000,0.0000,0.0000]}];
 let base_skin = capability.invoke("hypermedia.kinetics.bind_skin_and_morphs", {
@@ -146,12 +143,8 @@ let motor_fti = capability.invoke("hypermedia.kinetics.interpolate_motor_fti", {
 });
 let lod1_mesh = capability.invoke("hypermedia.manifold.simplify", { mesh: frame_mesh, mode: "decimate", target_triangles: 700, max_error: 0.12 });
 let lod2_mesh = capability.invoke("hypermedia.manifold.simplify", { mesh: frame_mesh, mode: "decimate", target_triangles: 240, max_error: 0.28 });
-let lod1_10d = capability.invoke("hypermedia.manifold.compile_10d_pbr", {
-    mesh: lod1_mesh, albedo: surface_maps.colour, entity_iri: "https://ns.civics.au/eco-intent/entity/hydrology/wilsons-brunswick-river#lod1", topology: true, spatial_index: true
-});
-let lod2_10d = capability.invoke("hypermedia.manifold.compile_10d_pbr", {
-    mesh: lod2_mesh, albedo: surface_maps.colour, entity_iri: "https://ns.civics.au/eco-intent/entity/hydrology/wilsons-brunswick-river#lod2", topology: true, spatial_index: true
-});
+let lod1_10d = capability.invoke("hypermedia.manifold.compile_10d_pbr", {mesh: lod1_mesh, entity_iri: "https://ns.civics.au/eco-intent/entity/hydrology/wilsons-brunswick-river#lod1", topology: true, spatial_index: true});
+let lod2_10d = capability.invoke("hypermedia.manifold.compile_10d_pbr", {mesh: lod2_mesh, entity_iri: "https://ns.civics.au/eco-intent/entity/hydrology/wilsons-brunswick-river#lod2", topology: true, spatial_index: true});
 let impostor_src = capability.invoke("hypermedia.manifold.compile_10d_pbr", {
     mesh: frame_mesh, bsdf_graph: bsdf.bsdf_json, entity_iri: "https://ns.civics.au/eco-intent/entity/hydrology/wilsons-brunswick-river#impostor-src", topology: true, spatial_index: false
 });

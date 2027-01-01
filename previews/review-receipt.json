@@ -19,7 +19,7 @@
       2.2677500247955322,
       0.0
     ],
-    "colors": "canonical-SurfaceReading",
+    "colors": "absent-renderer-default",
     "field_representation": "QuantizedMesh",
     "holo_segment_count": 24,
     "lighting": {
@@ -50,8 +50,8 @@
     "screen_space_ao_samples": 12,
     "screen_space_ao_strength": 0.75,
     "shadows_available": true,
-    "tangents": "absent-renderer-derived",
-    "texture_coordinates": "absent",
+    "tangents": "authored",
+    "texture_coordinates": "authored-UV01",
     "triangle_count": 3348,
     "vertex_count": 1690,
     "vertical_tan_half_fov": 0.4142135679721832
@@ -60,16 +60,19 @@
   "schema": "synth.native-10d-preview/v1",
   "scope": "native readback PNG projection; not model acceptance or an adapter capability receipt",
   "source": {
-    "bytes": 57600,
-    "path": "\\/?/<workspace>/eco-intent/wilsons-brunswick-river/dist/wilsons-brunswick-river.10d",
-    "sha256": "7d94c62097f23faa60a7d0d1617c36de079ec5cd3cd74875c79f5fc53736277e"
+    "bytes": 502720,
+    "path": "\\\\?\\C:\\synth-output\\scratch\\ecointent_stage\\wilsons-brunswick-river\\subd\\export\\wilsons-brunswick-river-pbr.10d",
+    "sha256": "9a264fe63194681a7990dc15ef460f999d8f488ffe9b84c799d06f552cf2980e"
   },
   "textures": {
-    "status": "no HMC supplied; renderer fallback textures may be used"
+    "auto_discovered": false,
+    "requested": 0,
+    "resident": 0,
+    "status": "no external MAT4 textures referenced"
   },
   "views": [
     {
-      "bytes": 404440,
+      "bytes": 4798836,
       "camera_distance_applied": 63.58279800415039,
       "camera_distance_requested": 63.58279800415039,
       "camera_pitch": 0.2800000011920929,
@@ -81,11 +84,11 @@
       "camera_yaw": 0.7200000286102295,
       "file": "three-quarter-view-assumed.png",
       "height": 2048,
-      "sha256": "611f86fdcd22d1b95f052d673402e9ab5dd9c7bd30ff50451d22a12378788261",
+      "sha256": "21b218ae1b2fde923faff5ecc9dce04493ab9e4e893d100d9a494df0d847cd67",
       "width": 2048
     },
     {
-      "bytes": 209675,
+      "bytes": 4732610,
       "camera_distance_applied": 63.58279800415039,
       "camera_distance_requested": 63.58279800415039,
       "camera_pitch": 0.11999999731779099,
@@ -97,11 +100,11 @@
       "camera_yaw": 1.5707963705062866,
       "file": "side-view-assumed.png",
       "height": 2048,
-      "sha256": "ad5de767ea1ab9ddd37ec3f3b2d8bff14d1fe89cd6645cc147a0e8f968c69a4a",
+      "sha256": "615e40b0597a9032c65fdba3614ab0eab1606469eafebf84118f80224f680fe1",
       "width": 2048
     },
     {
-      "bytes": 206287,
+      "bytes": 4735450,
       "camera_distance_applied": 63.58279800415039,
       "camera_distance_requested": 63.58279800415039,
       "camera_pitch": 0.11999999731779099,
@@ -113,11 +116,8 @@
       "camera_yaw": 0.0,
       "file": "front-view-assumed.png",
       "height": 2048,
-      "sha256": "2e1852ab49bb1cb9b2f7dcb6109daadb3f4c6c05c9b00ba7b646aba18989c6eb",
+      "sha256": "dd80dbfa0052e5d6cb0aa5daf6e9425f0731526ab5d8892c4d368ed34e09a1cc",
       "width": 2048
     }
-  ],
-  "work_packet": "TW-10",
-  "slug": "wilsons-brunswick-river",
-  "inspected_by_generator": false
+  ]
 }
